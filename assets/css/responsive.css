@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Moshiur Rahman — Personal Website
+   Responsive Layout & Progressive Enhancement Rules
+   ========================================================================== */
+
+@layer layout {
+  @media (max-width: 30rem) {
+    .container {
+      inline-size: min(100% - 1.75rem, var(--container-max));
+    }
+
+    .section {
+      padding-block: var(--space-6);
+    }
+  }
+}
+
+@layer components {
+  /* Wide Navigation State (Toggled dynamically by main.js when row fits) */
+  .site-header.is-wide .menu-button {
+    display: none;
+  }
+
+  .site-header.is-wide .site-menu {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    inline-size: auto;
+    max-inline-size: none;
+    block-size: auto;
+    max-block-size: none;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: none;
+    opacity: 1;
+    translate: none;
+  }
+
+  .site-header.is-wide .site-menu::backdrop {
+    display: none;
+  }
+
+  .site-header.is-wide .site-menu a {
+    min-block-size: 2.5rem;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+  }
+
+  .site-header.is-wide .site-menu a[aria-current="page"] {
+    background-color: transparent;
+    color: var(--color-accent);
+    border-inline-start: 0;
+    border-block-end: 2px solid var(--color-accent);
+    border-radius: 0;
+  }
+
+  /* Tablet & Desktop Component Refinements */
+  @media (min-width: 48rem) {
+    .hero {
+      padding-block: var(--space-8);
+    }
+
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 0.75fr);
+      gap: var(--space-7);
+    }
+
+    .portrait-figure {
+      justify-self: end;
+    }
+
+    .card-grid--two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card-grid--three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 0.75fr);
+      gap: var(--space-7);
+      align-items: start;
+    }
+
+    .info-list-row {
+      grid-template-columns: 14rem minmax(0, 1fr);
+      gap: var(--space-4);
+      align-items: baseline;
+    }
+
+    .footer-inner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  /* Coarse pointer / touch target comfort */
+  @media (pointer: coarse) {
+    .site-menu a,
+    .btn,
+    .menu-button,
+    .footer-nav a {
+      min-block-size: 2.75rem;
+      display: inline-flex;
+      align-items: center;
+    }
+  }
+
+  /* Small viewport spacing adjustment */
+  @media (max-width: 30rem) {
+    .card {
+      padding: var(--space-4);
+    }
+
+    .info-list-row {
+      padding: var(--space-3) var(--space-4);
+    }
+  }
+}
+
+/* Forced-colors adjustments for inline wide active nav link */
+@media (forced-colors: active) {
+  .site-header.is-wide .site-menu a[aria-current="page"] {
+    border-inline-start: 0;
+    border-block-end: 2px solid Highlight;
+    outline: none;
+  }
+}
+
+/* Clean Print Styling */
+@media print {
+  .site-header,
+  .skip-link,
+  .hero-actions,
+  .contact-action-row {
+    display: none;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  .card,
+  .info-list,
+  .notice-box {
+    box-shadow: none;
+    border-color: #cccccc;
+  }
+
+  a[href^="mailto:"]::after {
+    content: "";
+  }
+}
